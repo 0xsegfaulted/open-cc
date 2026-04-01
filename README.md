@@ -252,6 +252,56 @@ Built-in and third-party plugins are loaded through the `plugins/` subsystem.
 
 ---
 
+## How to Run
+
+### Prerequisites
+
+- [Bun](https://bun.sh) v1.2+
+- A Claude subscription (Pro/Team/Enterprise) or Anthropic API Key
+
+### Setup
+
+```bash
+# 1. Install dependencies (postinstall script will create required shims)
+bun install
+
+# 2. Login with your Claude subscription
+NODE_ENV=production bun run src/entrypoints/cli.tsx auth login
+
+# 3. Launch interactive TUI
+NODE_ENV=production bun run src/entrypoints/cli.tsx
+
+# Or use the shortcut script
+./claude-dev.sh
+
+# Or use npm start
+bun start
+```
+
+### Usage
+
+```bash
+# Interactive mode (TUI)
+./claude-dev.sh
+
+# Non-interactive (pipe-friendly)
+./claude-dev.sh -p "your prompt here"
+
+# With API key instead of OAuth
+ANTHROPIC_API_KEY=sk-ant-xxx ./claude-dev.sh -p "your prompt"
+
+# See all options
+./claude-dev.sh --help
+```
+
+### Known Limitations
+
+- Computer Use, Voice Mode, Chrome Integration are stubbed out (internal Anthropic packages)
+- Syntax-highlighted diffs are disabled (internal native addon `color-diff-napi`)
+- Some newer features (Workflows, SSH Remote, Proactive, etc.) are stubbed
+
+---
+
 ## Disclaimer
 
 This repository archives source code that was leaked from Anthropic's npm registry on **2026-03-31**. All original source code is the property of [Anthropic](https://www.anthropic.com).

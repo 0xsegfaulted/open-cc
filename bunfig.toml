@@ -1,0 +1,5 @@
+preload = ["./preload.ts"]
+
+[loader]
+".md" = "text"
+".txt" = "text"

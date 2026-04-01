@@ -1756,3 +1756,12 @@ export function setPromptId(id: string | null): void {
   STATE.promptId = id
 }
 
+// Stubs for missing exports
+export function isReplBridgeActive(): boolean {
+  return false
+}
+
+export async function waitForScrollIdle(): Promise<void> {
+  // no-op stub
+}
+

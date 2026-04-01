@@ -1,7 +1,7 @@
 import { c as _c } from "react/compiler-runtime";
-import { getSentinelCategory } from '@ant/computer-use-mcp/sentinelApps';
-import type { CuPermissionRequest, CuPermissionResponse } from '@ant/computer-use-mcp/types';
-import { DEFAULT_GRANT_FLAGS } from '@ant/computer-use-mcp/types';
+import { getSentinelCategory } from '../../../shims/packages/ant-computer-use-mcp.js';
+import type { CuPermissionRequest, CuPermissionResponse } from '../../../shims/packages/ant-computer-use-mcp.js';
+import { DEFAULT_GRANT_FLAGS } from '../../../shims/packages/ant-computer-use-mcp.js';
 import figures from 'figures';
 import * as React from 'react';
 import { useMemo, useState } from 'react';

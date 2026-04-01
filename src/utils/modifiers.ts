@@ -14,7 +14,7 @@ export function prewarmModifiers(): void {
   // Load module in background
   try {
     // eslint-disable-next-line @typescript-eslint/no-require-imports
-    const { prewarm } = require('modifiers-napi') as { prewarm: () => void }
+    const { prewarm } = require('../shims/packages/modifiers-napi.js') as { prewarm: () => void }
     prewarm()
   } catch {
     // Ignore errors during prewarm
@@ -31,6 +31,6 @@ export function isModifierPressed(modifier: ModifierKey): boolean {
   // Dynamic import to avoid loading native module at top level
   const { isModifierPressed: nativeIsModifierPressed } =
     // eslint-disable-next-line @typescript-eslint/no-require-imports
-    require('modifiers-napi') as { isModifierPressed: (m: string) => boolean }
+    require('../shims/packages/modifiers-napi.js') as { isModifierPressed: (m: string) => boolean }
   return nativeIsModifierPressed(modifier)
 }
